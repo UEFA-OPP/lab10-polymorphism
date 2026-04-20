@@ -1,22 +1,73 @@
 public class Battle {
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    // CORE: polymorphism safe
+    public static int partyAttack(Character[] party, Character enemy) {
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+        if (party == null || enemy == null) {
+            return 0;
+        }
 
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
+        int total = 0;
 
-    // ─────── 🔴 Bonus (10 оноо) ───────
+        for (int i = 0; i < party.length; i++) {
+            if (party[i] != null) {
+                total += party[i].attack(enemy);
+            }
+        }
 
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
+        return total;
+    }
 
+    // STRETCH: strict-safe formatting
+    public static String describeParty(Character[] party) {
+
+        if (party == null || party.length == 0) {
+            return "";
+        }
+
+        StringBuilder sb = new StringBuilder();
+
+        for (int i = 0; i < party.length; i++) {
+
+            Character c = party[i];
+
+            if (c == null) {
+                continue;
+            }
+
+            if (c instanceof Warrior) {
+                sb.append(((Warrior) c).describe());
+            } else if (c instanceof Mage) {
+                sb.append(((Mage) c).describe());
+            } else if (c instanceof Rogue) {
+                sb.append(((Rogue) c).describe());
+            } else {
+                sb.append("unknown");
+            }
+
+            if (i < party.length - 1) {
+                sb.append(" | ");
+            }
+        }
+
+        return sb.toString();
+    }
+
+    // BONUS: null-safe + edge-safe
+    public static int countMages(Character[] party) {
+
+        if (party == null) {
+            return 0;
+        }
+
+        int count = 0;
+
+        for (int i = 0; i < party.length; i++) {
+            if (party[i] instanceof Mage) {
+                count++;
+            }
+        }
+
+        return count;
+    }
 }
