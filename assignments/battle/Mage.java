@@ -1,11 +1,27 @@
 public class Mage extends Character {
 
-    // TODO: Constructor бичнэ үү
-    // public Mage(String name, int hp)
-    // - super(name, hp) дуудна
+    /**
+     * Mage constructor
+     * @param name character name
+     * @param hp health points
+     */
+    public Mage(String name, int hp) {
+        super(name, hp);
+    }
 
-    // TODO: @Override attack(Character target) → int
-    // - 15 хохирол учруулна (шидийн цохилт)
-    // - 15-г буцаана
+    /**
+     * Cast magic attack
+     * @param target enemy
+     * @return damage dealt
+     */
+    @Override
+    public int attack(Character target) {
+        int damage = 15;
+        target.takeDamage(damage);
+        return damage;
+    }
 
+    public String describe() {
+        return "channels magic";
+    }
 }
