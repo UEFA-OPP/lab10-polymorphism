@@ -1,11 +1,22 @@
 public class Mage extends Character {
+    protected int mp;
+    protected int maxMp;
 
-    // TODO: Constructor бичнэ үү
-    // public Mage(String name, int hp)
-    // - super(name, hp) дуудна
+    public Mage(String name, int hp) {
+        super(name, hp);
+        this.mp = 100;
+        this.maxMp = 100;
+    }
 
-    // TODO: @Override attack(Character target) → int
-    // - 15 хохирол учруулна (шидийн цохилт)
-    // - 15-г буцаана
+    @Override
+    public int attack(Character target) {
+        int magicDamage = 15; // Тест 15-ыг хүлээж байгаа
+        target.takeDamage(magicDamage);
+        System.out.println(this.getName() + " casts a fireball!");
+        return magicDamage;
+    }
 
+    public String describe() {
+        return "channels magic";
+    }
 }
