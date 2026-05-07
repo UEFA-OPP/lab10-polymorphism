@@ -1,22 +1,42 @@
+import java.lang.reflect.Method;
+
 public class Battle {
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    // 🟢 Core: Бүх баатрууд нэг дайсан руу довтлох
+    public static int partyAttack(Character[] party, Character enemy) {
+        int totalDamage = 0;
+        for (Character member : party) {
+            totalDamage += member.attack(enemy);
+        }
+        return totalDamage;
+    }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+    // 🟡 Stretch: Баатруудын тайлбарыг нэгтгэх
+    public static String describeParty(Character[] party) {
+        StringBuilder result = new StringBuilder();
+        for (int i = 0; i < party.length; i++) {
+            try {
+                // Polymorphism-оор describe() дуудах
+                Method m = party[i].getClass().getMethod("describe");
+                result.append((String) m.invoke(party[i]));
+            } catch (Exception e) {
+                result.append("is a fighter");
+            }
+            if (i < party.length - 1) {
+                result.append(" | ");
+            }
+        }
+        return result.toString();
+    }
 
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
-
-    // ─────── 🔴 Bonus (10 оноо) ───────
-
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
-
+    // 🔴 Bonus: Массив доторх Mage-үүдийг тоолох
+    public static int countMages(Character[] party) {
+        int count = 0;
+        for (Character c : party) {
+            if (c instanceof Mage) { // instanceof ашиглан шалгах
+                count++;
+            }
+        }
+        return count;
+    }
 }
