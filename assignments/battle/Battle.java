@@ -1,22 +1,44 @@
+
+
 public class Battle {
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    // 1. Core: partyAttack (Энэ нь чиний кодонд байгаа байх)
+    public static int partyAttack(Character[] party, Character enemy) {
+        int totalDamage = 0;
+        for (Character member : party) {
+            totalDamage += member.attack(enemy);
+        }
+        return totalDamage;
+    }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+    // 2. Stretch: describeParty (Энэ метод байхгүй байгаа тул алдаа заасан)
+    public static String describeParty(Character[] party) {
+        if (party == null || party.length == 0) return "";
 
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < party.length; i++) {
+            String desc = "";
+            if (party[i] instanceof Warrior w) desc = w.describe();
+            else if (party[i] instanceof Mage m) desc = m.describe();
+            else if (party[i] instanceof Rogue r) desc = r.describe();
 
-    // ─────── 🔴 Bonus (10 оноо) ───────
+            sb.append(desc);
+            if (i < party.length - 1) {
+                sb.append(" | ");
+            }
+        }
+        return sb.toString();
+    }
 
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
-
+    // 3. Bonus: countMages (Энэ метод байхгүй байгаа тул алдаа заасан)
+    public static int countMages(Character[] party) {
+        int count = 0;
+        if (party == null) return 0;
+        for (Character c : party) {
+            if (c instanceof Mage) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
