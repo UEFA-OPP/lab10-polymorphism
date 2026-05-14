@@ -1,11 +1,15 @@
-public class Mage extends Character {
+public class Mage extends Character  {
 
-    // TODO: Constructor бичнэ үү
-    // public Mage(String name, int hp)
-    // - super(name, hp) дуудна
+    public Mage(String name, int hp)  {
+           super(name, hp);
+    }
+    @Override
+    public int attack(Character target)   {
+          target.takeDamage(15);
+         return 15;
+    }
 
-    // TODO: @Override attack(Character target) → int
-    // - 15 хохирол учруулна (шидийн цохилт)
-    // - 15-г буцаана
-
+    public String describe()  {
+         return "channels magic";
+    }
 }
