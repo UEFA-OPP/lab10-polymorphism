@@ -7,14 +7,13 @@ public class Character {
         this.hp = hp;
     }
 
-    // Default attack: 10 damage
     public int attack(Character target) {
+        if (target == null) return 0;
         int damage = 10;
         target.takeDamage(damage);
         return damage;
     }
 
-    // Stretch хэсэгт хэрэгтэй тайлбар функц
     public String describe() {
         return "is a basic character";
     }

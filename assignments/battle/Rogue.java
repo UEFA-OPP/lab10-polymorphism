@@ -2,11 +2,16 @@ public class Rogue extends Character {
     public Rogue(String name, int hp) {
         super(name, hp);
     }
+
     @Override
     public int attack(Character target) {
-        target.takeDamage(25);
-        return 25;
+        int damage = 25;
+        if (target != null) target.takeDamage(damage);
+        return damage;
     }
+
     @Override
-    public String describe() { return "sneaks in shadow"; }
+    public String describe() {
+        return "sneaks in shadow";
+    }
 }
