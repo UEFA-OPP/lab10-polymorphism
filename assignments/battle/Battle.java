@@ -1,22 +1,41 @@
+
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Battle {
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    // 🟢 Core: Баатрууд бүгд enemy руу дайрна
+    public static int partyAttack(Character[] party, Character enemy) {
+        int totalDamage = 0;
+        for (Character c : party) {
+            // c нь Character төрөлтэй ч runtime дээр Warrior, Mage, Rogue-ийн
+            // override хийсэн attack() дуудагдана (Dynamic Binding)
+            totalDamage += c.attack(enemy);
+        }
+        return totalDamage;
+    }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+    // 🟡 Stretch: Баатруудын тайлбарыг нэгтгэнэ
+    public static String describeParty(Character[] party) {
+        List<String> descriptions = new ArrayList<>();
+        for (Character c : party) {
+            if (c instanceof Warrior) descriptions.add(((Warrior) c).describe());
+            else if (c instanceof Mage) descriptions.add(((Mage) c).describe());
+            else if (c instanceof Rogue) descriptions.add(((Rogue) c).describe());
+        }
+        return String.join(" | ", descriptions);
+    }
 
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
-
-    // ─────── 🔴 Bonus (10 оноо) ───────
-
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
-
+    // 🔴 Bonus: instanceof pattern matching ашиглан Mage тоолох
+    public static int countMages(Character[] party) {
+        int count = 0;
+        for (Character c : party) {
+            // Java 16+ Pattern Matching
+            if (c instanceof Mage m) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
