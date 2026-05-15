@@ -1,11 +1,15 @@
 public class Rogue extends Character {
+    public Rogue(String name, int hp) {
+        super(name, hp);
+    }
 
-    // TODO: Constructor бичнэ үү
-    // public Rogue(String name, int hp)
-    // - super(name, hp) дуудна
+    @Override
+    public int attack(Character target) {
+        target.takeDamage(25);
+        return 25;
+    }
 
-    // TODO: @Override attack(Character target) → int
-    // - 25 хохирол учруулна (critical hit!)
-    // - 25-г буцаана
-
+    public String describe() {
+        return "sneaks in shadow";
+    }
 }
