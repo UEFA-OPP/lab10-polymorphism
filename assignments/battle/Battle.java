@@ -1,22 +1,40 @@
+package assignments.battle;
+
 public class Battle {
+    public static int partyAttack(Character[] party, Character enemy) {
+        if (party == null || enemy == null) return 0;
+        int totalDamage = 0;
+        for (Character member : party) {
+            if (member != null) {
+                totalDamage += member.attack(enemy);
+            }
+        }
+        return totalDamage;
+    }
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    public static String describeParty(Character[] party) {
+        if (party == null || party.length == 0) return "";
+        StringBuilder sb = new StringBuilder();
+        boolean first = true;
+        for (Character member : party) {
+            if (member != null) {
+                if (!first) sb.append(" | ");
+                sb.append(member.describe());
+                first = false;
+            }
+        }
+        return sb.toString();
+    }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
-
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
-
-    // ─────── 🔴 Bonus (10 оноо) ───────
-
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
-
+    public static int countMages(Character[] party) {
+        if (party == null) return 0;
+        int count = 0;
+        for (Character c : party) {
+            // Java 16+ Pattern Matching ашигласан нь маш сайн байна
+            if (c instanceof Mage m) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
