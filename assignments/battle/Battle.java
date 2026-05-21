@@ -1,22 +1,49 @@
+package assignments.battle;
+
+import assignments.battle.Character;
+import java.lang.reflect.Method;
+
 public class Battle {
 
-    // TODO: static int partyAttack(Character[] party, Character enemy)
-    // - party дахь Character бүрд attack(enemy) дуудна (polymorphic loop)
-    // - Нийт учруулсан хохирлын нийлбэрийг буцаана
-    // - Жишээ: Warrior(20) + Mage(15) + Rogue(25) = 60
+    public static int partyAttack(Character[] party, Character enemy) {
+        int totalDamage = 0;
+        for (Character member : party) {
+            if (member != null) {
+                totalDamage += member.attack(enemy);
+            }
+        }
+        return totalDamage;
+    }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+    public static String describeParty(Character[] party) {
+        StringBuilder sb = new StringBuilder();
+        boolean first = true;
 
-    // TODO: static String describeParty(Character[] party)
-    // - Character бүрийн describe() method-ийг дуудаж, үр дүнг нэг String болгоно
-    // - Жишээ: "wields a sword | channels magic | sneaks in shadow"
-    // - Хооронд " | " тусгаарлагч ашиглана
+        for (Character member : party) {
+            if (member == null) continue;
+            try {
+                Method method = member.getClass().getMethod("describe");
+                String description = (String) method.invoke(member);
 
-    // ─────── 🔴 Bonus (10 оноо) ───────
+                if (!first) {
+                    sb.append(" | ");
+                }
+                sb.append(description);
+                first = false;
+            } catch (Exception e) {
+                // Ignore
+            }
+        }
+        return sb.toString();
+    }
 
-    // TODO: static int countMages(Character[] party)
-    // - party дотор хэдэн Mage instance байгааг тоолно
-    // - instanceof pattern matching ашиглана (Java 16+):
-    //     if (c instanceof Mage m) { ... }
-
+    public static int countMages(Character[] party) {
+        int count = 0;
+        for (Character c : party) {
+            if (c instanceof Mage m) {
+                count++;
+            }
+        }
+        return count;
+    }
 }
