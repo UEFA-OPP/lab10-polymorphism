@@ -1,5 +1,6 @@
-public class Character {
+package assignments.battle;
 
+public class Character {
     protected String name;
     protected int hp;
 
@@ -8,7 +9,6 @@ public class Character {
         this.hp = hp;
     }
 
-    // Default attack deals 10 damage. Subclasses should override.
     public int attack(Character target) {
         int damage = 10;
         target.takeDamage(damage);
@@ -16,14 +16,17 @@ public class Character {
     }
 
     public void takeDamage(int amount) {
-        this.hp = Math.max(0, this.hp - amount);
+        this.hp -= amount;
+        if (this.hp < 0) {
+            this.hp = 0;
+        }
     }
 
     public int getHp() {
-        return hp;
+        return this.hp;
     }
 
     public String getName() {
-        return name;
+        return this.name;
     }
 }
